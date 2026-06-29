@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЦОР — Архитектурное проектирование | Асылбеков А.Р.</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Вспомогательный прогресс-бар сверху страницы -->
+    <div class="top-progress-container">
+        <div class="top-progress-bar" id="courseProgressBar"></div>
+    </div>
+
+    <!-- Навигационное меню -->
+    <nav class="navbar navbar-expand-lg sticky-top navbar-custom">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand d-flex align-items-center" href="#" onclick="switchPage('main')" style="gap: 12px;">
+                <!-- Контейнер для графического логотипа -->
+                <div class="logo-container d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                    <img src="images/logo.png" alt="Логотип ЦОР" class="img-fluid main-logo-img" onerror="this.style.display='none'; document.getElementById('fallback-logo-icon').style.display='block';">
+                    <!-- Запасной вариант (иконка), если файл logo.png еще не загружен в папку /images/ -->
+                    <i class="fa-solid fa-compass-drafting text-gold fs-3" id="fallback-logo-icon" style="display: none;"></i>
+                </div>
+                <!-- Текстовая часть бренда -->
+                <div class="brand-text-wrapper border-start border-gold border-2 ps-2">
+                    <span class="fw-bold tracking-wide text-uppercase d-block m-0 text-navy" style="font-size: 1.05rem; letter-spacing: 0.5px;">Архитектура</span>
+                    <small class="text-muted d-block source-desc" style="font-size: 0.75rem; font-weight: 500; margin-top: -2px;">ЦОР: Асылбеков А.Р.</small>
+                </div>
+            </a>
+            <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 fw-medium">
+                    <li class="nav-item"><a class="nav-link active" href="#" onclick="switchPage('main')">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="switchPage('about')">О дисциплине</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="switchPage('curriculum')">Программа</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="switchPage('lessons')">Уроки</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="switchPage('labs')">Лабораторные</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="switchPage('materials')">Методические материалы</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="switchPage('library')">Библиотека</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="switchPage('videos')">Видео</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="switchPage('gallery')">Галерея</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="switchPage('author')">Об авторе</a></li>
+                </ul>
+                <div class="d-flex ms-3 search-box-wrapper">
+                    <input type="text" class="form-control form-search" id="globalSearchInput" placeholder="Поиск по ЦОР..." oninput="globalSearch()">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Главный контейнер содержимого ЦОР -->
+    <main class="container-fluid p-0 py-4" id="mainContentWindow">
+        
+        <!-- SECTION 1: ГЛАВНАЯ СТРАНИЦА -->
+        <section id="page-main" class="page-section active-section">
+            <div class="hero-banner mb-5 position-relative text-white d-flex align-items-center overflow-hidden">
+                <div class="hero-overlay"></div>
+                <div class="container position-relative z-index-2 py-5 px-4" data-aos="fade-up">
+                    <span class="badge bg-gold text-dark mb-3 px-3 py-2 fw-semibold text-uppercase">Авторский ЦОР</span>
+                    <h1 class="display-4 fw-bold mb-3">Архитектурное <br><span class="text-gold">Проектирование</span></h1>
+                    <p class="lead max-w-600 mb-4 text-light-muted">Инновационный цифровой образовательный ресурс для студентов архитектурно-строительных отделений колледжей. Передовые методы, BIM-технологии и практика мирового уровня.</p>
+                    <button class="btn btn-gold btn-lg px-5 py-3 fw-bold shadow" onclick="switchPage('lessons')">Начать обучение <i class="fa-solid fa-arrow-right ms-2"></i></button>
+                </div>
+            </div>
+
+            <div class="container px-4">
+                <div class="row g-4 mb-5">
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="info-card-stat p-4 glass-panel">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-circle bg-navy-light text-navy me-3"><i class="fa-solid fa-bullseye fs-4 text-gold"></i></div>
+                                <h4 class="m-0 fw-bold">Цель курса</h4>
+                            </div>
+                            <p class="text-muted small m-0">Формирование у будущих техников-архитекторов комплексных профессиональных знаний, умений и практических навыков разработки архитектурно-планировочных, конструктивных и объемных решений зданий и сооружений.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="info-card-stat p-4 glass-panel">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-circle bg-navy-light text-navy me-3"><i class="fa-solid fa-graduation-cap fs-4 text-gold"></i></div>
+                                <h4 class="m-0 fw-bold">Результаты</h4>
+                            </div>
+                            <p class="text-muted small m-0">Выпускники курса свободно владеют методикой проектирования объектов, принципами генерального планирования, требованиями нормативной базы (СН РК, ГОСТ, СПДС), а также сквозным проектированием в BIM-системах.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                        <div class="info-card-stat p-4 glass-panel">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-circle bg-navy-light text-navy me-3"><i class="fa-solid fa-laptop-code fs-4 text-gold"></i></div>
+                                <h4 class="m-0 fw-bold">Преимущества ЦОР</h4>
+                            </div>
+                            <p class="text-muted small m-0">Интерактивный доступ 24/7 к 15 лекционным модулям, 15 структурированным лабораторным работам в САПР и BIM средах, автоматизированным системам контроля знаний и медиа-библиотеке чертежей.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Навигационная плитка разделов -->
+                <h3 class="fw-bold border-start border-gold border-4 ps-3 mb-4">Навигация по образовательным модулям</h3>
+                <div class="row g-4" id="mainCardsGrid">
+                    <!-- Будет заполнено через JS для обеспечения масштабируемости -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: О ДИСЦИПЛИНЕ -->
+        <section id="page-about" class="page-section container px-4">
+            <h2 class="fw-bold mb-4 border-start border-gold border-4 ps-3 text-uppercase tracking-wide">Теоретические основы и Стек Технологий</h2>
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="glass-panel p-4 mb-4">
+                        <h4 class="fw-bold mb-3 text-navy">Что такое архитектурное проектирование?</h4>
+                        <p class="text-muted">Архитектурное проектирование — это комплексный творческий и инженерно-технический процесс создания прообраза будущего объекта (здания, комплекса, интерьера или ландшафта). Он интегрирует в себе функциональные, эстетические, экономические, конструктивные и экологические требования, трансформируя нормативные строительные рамки в выразительные пространственные формы.</p>
+                    </div>
+                    <div class="glass-panel p-4 mb-4">
+                        <h4 class="fw-bold mb-3 text-navy">Эволюция: От классической графики до BIM-технологий</h4>
+                        <p class="text-muted">Современная индустрия полностью перешла от классического двухмерного черчения к сквозному автоматизированному проектированию. Информационное моделирование зданий (BIM) позволяет создавать цифровые интеллектуальные макеты объектов, где каждый элемент (будь то кирпичная стена, несущая колонна или воздуховод) несет исчерпывающие физические, стоимостные и временные метаданные.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="glass-panel p-4 style-stack shadow-sm">
+                        <h4 class="fw-bold mb-4 text-navy"><i class="fa-solid fa-cubes text-gold me-2"></i>Изучаемый софт</h4>
+                        <ul class="list-unstyled custom-list-icons">
+                            <li class="mb-3"><i class="fa-solid fa-check text-gold me-2"></i><strong>Autodesk Revit:</strong> Профессиональное BIM-проектирование.</li>
+                            <li class="mb-3"><i class="fa-solid fa-check text-gold me-2"></i><strong>Graphisoft ArchiCAD:</strong> Объемно-планировочные решения.</li>
+                            <li class="mb-3"><i class="fa-solid fa-check text-gold me-2"></i><strong>Autodesk AutoCAD:</strong> Рабочая документация, узлы и детали.</li>
+                            <li class="mb-3"><i class="fa-solid fa-check text-gold me-2"></i><strong>SketchUp:</strong> Концептуальное эскизное 3D-моделирование.</li>
+                            <li class="mb-3"><i class="fa-solid fa-check text-gold me-2"></i><strong>Lumion / Twinmotion:</strong> Фотореалистичный рендеринг и анимация.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: УЧЕБНАЯ ПРОГРАММА -->
+        <section id="page-curriculum" class="page-section container px-4">
+            <h2 class="fw-bold mb-4 border-start border-gold border-4 ps-3 text-uppercase">Тематический календарный план дисциплины</h2>
+            <div class="glass-panel p-4">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle custom-table-arch">
+                        <thead>
+                            <tr class="table-navy-header">
+                                <th style="width: 80px;">№</th>
+                                <th>Наименование учебного модуля и тем</th>
+                                <th>Тип контроля</th>
+                                <th>Распределение часов (Теория / Практика)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="curriculumTableBody">
+                            <!-- Автозаполнение из JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: УРОКИ -->
+        <section id="page-lessons" class="page-section container px-4">
+            <div class="row">
+                <div class="col-lg-4 col-md-5 mb-4">
+                    <div class="glass-panel p-3 sticky-sidebar">
+                        <h4 class="fw-bold p-2 border-bottom border-gold mb-3 text-uppercase fs-6">Интерактивный указатель лекций</h4>
+                        <div class="list-group list-group-flush scroll-sidebar-menu" id="lessonsSidebarMenu">
+                            <!-- Генерация списка 15 уроков -->
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8 col-md-7">
+                    <div class="glass-panel p-5" id="lessonViewerContainer">
+                        <!-- Сюда динамически рендерится выбранный урок -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: ЛАБОРАТОРНЫЕ РАБОТЫ -->
+        <section id="page-labs" class="page-section container px-4">
+            <div class="row">
+                <div class="col-lg-4 col-md-5 mb-4">
+                    <div class="glass-panel p-3 sticky-sidebar">
+                        <h4 class="fw-bold p-2 border-bottom border-gold mb-3 text-uppercase fs-6">Банк лабораторных заданий</h4>
+                        <div class="list-group list-group-flush scroll-sidebar-menu" id="labsSidebarMenu">
+                            <!-- Генерация списка 15 лаб -->
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8 col-md-7">
+                    <div class="glass-panel p-5" id="labViewerContainer">
+                        <!-- Динамический рендеринг лабораторных -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: МЕТОДИЧЕСКИЕ МАТЕРИАЛЫ -->
+        <section id="page-materials" class="page-section container px-4">
+            <h2 class="fw-bold mb-4 border-start border-gold border-4 ps-3 text-uppercase">Нормативно-методическое обеспечение проектов</h2>
+            <div class="row g-4" id="materialsGridContainer">
+                <!-- Карточки ГОСТ, СН РК, ЕСКД, СПДС заполняются программно -->
+            </div>
+        </section>
+
+        <!-- SECTION 7: ЭЛЕКТРОННАЯ БИБЛИОТЕКА -->
+        <section id="page-library" class="page-section container px-4">
+            <h2 class="fw-bold mb-4 border-start border-gold border-4 ps-3 text-uppercase">Профессиональная литература и BIM-руководства</h2>
+            <div class="row g-4" id="libraryGridContainer">
+                <!-- Заполнение через JS -->
+            </div>
+        </section>
+
+        <!-- SECTION 8: ВИДЕОМАТЕРИАЛЫ -->
+        <section id="page-videos" class="page-section container px-4">
+            <h2 class="fw-bold mb-4 border-start border-gold border-4 ps-3 text-uppercase">Медиатека видеоуроков и скринкастов по САПР</h2>
+            <div class="row g-4" id="videosGridContainer">
+                <!-- Заполнение через JS (Встроенные адаптивные iframe плееры) -->
+            </div>
+        </section>
+
+        <!-- SECTION 9: МИНИ-ТЕСТЫ -->
+        <section id="page-tests" class="page-section container px-4">
+            <div class="row justify-content-center">
+                <div class="col-xl-8 col-lg-10">
+                    <div class="glass-panel p-5" id="miniTestEngineContainer">
+                        <!-- Интерактивный генератор тестов на 10 вопросов -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 10: ИТОГОВЫЙ ЭКЗАМЕН -->
+        <section id="page-exam" class="page-section container px-4">
+            <div class="row justify-content-center">
+                <div class="col-xl-8 col-lg-10">
+                    <div class="glass-panel p-5" id="examEngineContainer">
+                        <!-- Полноценный комплексный экзамен: 50 вопросов, таймер, генерация сертификата -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 11: ГАЛЕРЕЯ ПРОЕКТОВ -->
+        <section id="page-gallery" class="page-section container px-4">
+            <h2 class="fw-bold mb-4 border-start border-gold border-4 ps-3 text-uppercase">Экспозиция архитектурно-графических и BIM проектов</h2>
+            <div class="row row-cols-1 row-cols-md-3 g-4 masonry-gallery" id="galleryGridContainer">
+                <!-- Архитектурная сетка проектов (BIM, Планы, Рендеры) -->
+            </div>
+        </section>
+
+        <!-- SECTION 12: ОБ АВТОРЕ -->
+        <section id="page-author" class="page-section container px-4">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="glass-panel p-5 shadow border-0 overflow-hidden position-relative">
+                        <div class="row align-items-center position-relative z-index-2">
+                            <div class="col-md-4 text-center mb-4 mb-md-0">
+                                <!-- Контейнер для реального фото автора -->
+                                <div class="avatar-wrapper mx-auto mb-3 p-2 border border-gold rounded-circle d-flex align-items-center justify-content-center overflow-hidden" style="width:200px; height:200px; background: rgba(26,54,93,0.05);">
+                                    <img src="images/foto.jpeg" alt="Асылбеков А.Р." class="img-fluid rounded-circle author-photo-img" onerror="this.style.display='none'; document.getElementById('fallback-author-icon').style.display='block';">
+                                    <!-- Запасная иконка, если фото еще не загружено в папку -->
+                                    <i class="fa-solid fa-user-tie display-1 text-navy opacity-75" id="fallback-author-icon" style="display: none;"></i>
+                                </div>
+                                <h4 class="fw-bold m-0 text-navy">Асылбеков А.Р.</h4>
+                                <p class="text-gold small fw-semibold text-uppercase tracking-wider m-0">Преподаватель специальных дисциплин</p>
+                            </div>
+                            <div class="col-md-8 border-start-md ps-md-4">
+                                <span class="badge bg-navy text-white mb-2 py-2 px-3 fw-medium">Методическая разработка</span>
+                                <h3 class="fw-bold mb-3 text-navy">Оцифрованная образовательная экосистема</h3>
+                                <p class="text-muted leading-relaxed">Данный цифровой образовательный ресурс (ЦОР) разработан как авторский программно-методический комплекс, направленный на модернизацию учебного процесса для строительных, архитектурных и дизайнерских специальностей колледжей.</p>
+                                <p class="text-muted leading-relaxed">Интеграция облачных хранилищ нормативной документации, сквозных алгоритмов автоматизированной проверки компетенций и наглядных примеров практических BIM-моделей обеспечивает глубокую практико-ориентированную подготовку студентов в полном соответствии со стандартами актуального рынка труда строительного сектора Республики Казахстан.</p>
+                                <div class="p-3 border-start border-gold bg-light-muted rounded-end mt-4">
+                                    <i class="fa-solid fa-quote-left text-gold fs-4 d-block mb-2"></i>
+                                    <span class="fst-italic text-muted small">«Внедрение сквозных информационных моделей и современных систем визуализации на этапах обучения стирает технологический разрыв между подготовкой в колледже и реальными требованиями в проектных институтах.»</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Кнопка скролла "Наверх" -->
+    <button class="btn btn-gold btn-scroll-top shadow" id="btnScrollTop" onclick="scrollToTop()">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <!-- Footer сайта -->
+    <footer class="footer-custom py-4 mt-5 text-white">
+        <div class="container text-center">
+            <p class="m-0 small tracking-wide">Цифровой образовательный ресурс (ЦОР) по дисциплине «Архитектурное проектирование»</p>
+            <p class="text-gold fw-bold m-0 mt-1">Разработчик: преподаватель специальных дисциплин Асылбеков А.Р.</p>
+            <div class="mt-2 text-muted-footer font-monospace" style="font-size: 11px;">&copy; 2026 ГККП"Высший технический колледж, г.Кокшетау". Все права защищены.</div>
+        </div>
+    </footer>
+
+    <!-- Подключение внешних библиотек -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Подключение скриптов данных и логики -->
+    <script src="js/script.js"></script>
+</body>
+</html>
