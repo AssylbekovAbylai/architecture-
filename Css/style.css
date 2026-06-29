@@ -1,0 +1,251 @@
+/* Переменные фирменной архитектурной палитры */
+:root {
+    --color-bg-base: #f8f9fa;
+    --color-navy-dark: #1a365d;
+    --color-navy-medium: #2c3e50;
+    --color-gold: #d4af37;
+    --color-gold-hover: #b89327;
+    --color-glass-bg: rgba(255, 255, 255, 0.85);
+    --color-glass-border: rgba(26, 54, 93, 0.12);
+    --font-primary: 'Montserrat', sans-serif;
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+body {
+    background-color: var(--color-bg-base);
+    font-family: var(--font-primary);
+    color: var(--color-navy-medium);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* Навигационная панель Glassmorphism */
+.navbar-custom {
+    background: var(--color-glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-glass-border);
+    transition: var(--transition-smooth);
+}
+.navbar-custom .nav-link {
+    color: var(--color-navy-medium);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: var(--transition-smooth);
+}
+.navbar-custom .nav-link:hover, 
+.navbar-custom .nav-link.active {
+    color: var(--color-gold) !important;
+    background: rgba(26, 54, 93, 0.05);
+}
+.text-gold { color: var(--color-gold) !important; }
+.bg-gold { background-color: var(--color-gold) !important; }
+
+/* Кастомизация поиска */
+.search-box-wrapper {
+    position: relative;
+    min-width: 220px;
+}
+.form-search {
+    border-radius: 20px;
+    padding-right: 35px;
+    border: 1px solid var(--color-glass-border);
+    background: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+}
+.search-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-navy-medium);
+    opacity: 0.6;
+}
+
+/* Сверху страницы тонкий индикатор прогресса курса */
+.top-progress-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(0,0,0,0.05);
+    z-index: 9999;
+}
+.top-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--color-gold);
+    transition: width 0.4s ease;
+}
+
+/* Главный Баннер (Hero) */
+.hero-banner {
+    min-height: 400px;
+    background: linear-gradient(135deg, #1a365d 0%, #2c3e50 100%);
+    background-size: cover;
+    background-position: center;
+    border-radius: 0 0 24px 24px;
+}
+.hero-overlay {
+    position: absolute;
+    top:0; left:0; width:100%; height:100%;
+    background: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&q=80&w=1920') center/cover no-repeat;
+    opacity: 0.15;
+    mix-blend-mode: overlay;
+}
+
+/* Панели матового стекла (Cards / Layout Containers) */
+.glass-panel {
+    background: var(--color-glass-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--color-glass-border);
+    border-radius: 12px;
+    transition: var(--transition-smooth);
+}
+.glass-panel:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(26, 54, 93, 0.08);
+}
+
+/* Управление видимостью страниц */
+.page-section {
+    display: none;
+}
+.page-section.active-section {
+    display: block;
+    animation: sectionFadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes sectionFadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Кнопки */
+.btn-gold {
+    background-color: var(--color-gold);
+    color: #fff !important;
+    border: none;
+    transition: var(--transition-smooth);
+}
+.btn-gold:hover {
+    background-color: var(--color-gold-hover);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+}
+
+/* Скроллбары боковых меню */
+.scroll-sidebar-menu {
+    max-height: 600px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+.scroll-sidebar-menu::-webkit-scrollbar {
+    width: 4px;
+}
+.scroll-sidebar-menu::-webkit-scrollbar-thumb {
+    background: var(--color-gold);
+    border-radius: 4px;
+}
+
+/* Специфические таблицы в архитектурном стиле */
+.custom-table-arch th {
+    background-color: var(--color-navy-dark) !important;
+    color: #ffffff !important;
+    font-weight: 500;
+    border: none;
+}
+.custom-table-arch td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--color-glass-border);
+}
+
+/* Кнопка "Наверх" */
+.btn-scroll-top {
+    position: fixed;
+    bottom: 30px;
+    right: -60px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+}
+.btn-scroll-top.visible {
+    right: 30px;
+}
+
+/* Адаптивный видеоплеер */
+.video-wrapper-responsive {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #000;
+}
+.video-wrapper-responsive iframe {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+}
+
+/* Футер */
+.footer-custom {
+    background-color: var(--color-navy-dark);
+    border-top: 3px solid var(--color-gold);
+}
+
+/* Тесты */
+.answer-variant-wrapper {
+    cursor: pointer;
+    border: 1px solid var(--color-glass-border);
+    border-radius: 8px;
+    transition: var(--transition-smooth);
+    background: rgba(255,255,255,0.5);
+}
+.answer-variant-wrapper:hover {
+    background: rgba(26,54,93,0.04);
+    border-color: var(--color-gold);
+}
+.answer-variant-wrapper.selected-answer {
+    background: rgba(212, 175, 55, 0.15);
+    border-color: var(--color-gold);
+}
+
+/* Сетка галереи */
+.gallery-img-card {
+    overflow: hidden;
+    border-radius: 8px;
+    position: relative;
+    cursor: pointer;
+}
+.gallery-img-card img {
+    transition: var(--transition-smooth);
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+.gallery-img-card:hover img {
+    transform: scale(1.05);
+}
+.gallery-card-overlay {
+    position: absolute;
+    bottom: 0; left: 0; width: 100%;
+    background: linear-gradient(transparent, rgba(26, 54, 93, 0.9));
+    padding: 15px;
+    color: #fff;
+    opacity: 0;
+    transition: var(--transition-smooth);
+}
+.gallery-img-card:hover .gallery-card-overlay {
+    opacity: 1;
+}
+
+/* Медиа-запросы */
+@media (max-width: 768px) {
+    .border-start-md { border-left: none !important; border-top: 1px solid var(--color-glass-border); padding-top: 20px; }
+    .hero-banner { min-height: 300px; }
+}
